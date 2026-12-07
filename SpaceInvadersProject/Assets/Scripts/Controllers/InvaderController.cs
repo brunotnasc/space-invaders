@@ -22,6 +22,7 @@ namespace SpaceInvaders
         protected Sprite poseB;
 
         private bool isLead;
+        private int enemyLayerMask;
         private Coroutine tryToFireCoroutine;
 
         public void MoveTo(Vector2 position)
@@ -36,10 +37,9 @@ namespace SpaceInvaders
             {
                 return;
             }
-            int layerMask = 1 << LayerMask.NameToLayer("Enemy");
             Vector2 offset = Vector2.down * 40f;
-            RaycastHit2D hit = Physics2D.Raycast(RBPosition + offset, Vector2.down, Screen.height, layerMask);
-            isLead = hit.collider == GetComponent<Collider>();
+            RaycastHit2D hit = Physics2D.Raycast(RBPosition + offset, Vector2.down, Screen.height, enemyLayerMask);
+            isLead = hit.collider == null;
         }
 
         public override void Spawn(Vector2 position, Vector2 direction)
@@ -58,6 +58,7 @@ namespace SpaceInvaders
         protected override void Awake()
         {
             base.Awake();
+            enemyLayerMask = LayerMask.GetMask("Enemy");
             gameManager.Register(this as InvaderController);
             gameManager.Register(this as IShooter);
             gameManager.LevelStarted += OnLevelStartedEventHandler;
@@ -105,8 +106,8 @@ namespace SpaceInvaders
         {
             float playerPositionX = gameManager.Player.RBPosition.x;
             float horizontalDistance = Mathf.Abs(playerPositionX - RBPosition.x);
-            float aligmentWithPlayer = Mathf.Clamp01(1f - horizontalDistance / Screen.width);
-            float thresholdModifier = Mathf.SmoothStep(1f, 0.1f, aligmentWithPlayer);
+            float alignmentWithPlayer = Mathf.Clamp01(1f - horizontalDistance / Screen.width);
+            float thresholdModifier = Mathf.SmoothStep(1f, 0.1f, alignmentWithPlayer);
             float threshold = UnityEngine.Random.Range(0f, 1f);
             return threshold * thresholdModifier;
         }
