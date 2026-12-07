@@ -109,6 +109,7 @@ namespace SpaceInvaders.Tests.EditMode
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             managerGo.SetActive(true);
+            EditModeTestUtility.InvokeAwake(manager);
             return (manager, panelGo.transform);
         }
 

@@ -74,6 +74,7 @@ namespace SpaceInvaders.Tests.EditMode
             camGo.transform.position = new Vector3(0f, 0f, -10f);
 
             testRenderTexture = new RenderTexture(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height), 0);
+            testRenderTexture.Create();
             testCamera.targetTexture = testRenderTexture;
 
             GameObject calcGo = new GameObject("TestCanvasGridCalculator");
@@ -89,6 +90,7 @@ namespace SpaceInvaders.Tests.EditMode
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             calcGo.SetActive(true);
+            EditModeTestUtility.InvokeAwake(calculator);
             return calculator;
         }
     }

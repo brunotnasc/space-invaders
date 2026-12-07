@@ -88,6 +88,7 @@ namespace SpaceInvaders.Tests.EditMode
 
             InvaderController invader = go.AddComponent<InvaderController>();
             go.SetActive(true);
+            EditModeTestUtility.InvokeAwake(invader);
             return invader;
         }
     }
