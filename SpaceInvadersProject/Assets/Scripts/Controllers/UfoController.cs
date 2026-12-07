@@ -15,7 +15,7 @@ namespace SpaceInvaders
             base.Spawn(position, direction);
             score = UnityEngine.Random.Range(1, 7) * 50;
             Vector2 velocity = direction * speed;
-            rb2D.velocity = velocity;
+            rb2D.linearVelocity = velocity;
         }
 
         protected override void Awake()

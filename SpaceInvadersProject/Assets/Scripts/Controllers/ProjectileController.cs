@@ -27,7 +27,7 @@ namespace SpaceInvaders
 
             rb2D.transform.up = direction.normalized;
             Vector2 velocity = direction * speed;
-            rb2D.velocity = velocity;
+            rb2D.linearVelocity = velocity;
             previousPosition = Vector2.positiveInfinity;
         }
 

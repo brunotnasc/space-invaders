@@ -51,7 +51,7 @@ namespace SpaceInvaders
         {
             if (explosionCoroutine == null && isActiveAndEnabled)
             {
-                rb2D.velocity = Vector2.zero;
+                rb2D.linearVelocity = Vector2.zero;
                 explosionCoroutine = StartCoroutine(ExplosionCoroutine());
             }
         }

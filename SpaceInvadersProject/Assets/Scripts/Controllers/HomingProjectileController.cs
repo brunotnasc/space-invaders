@@ -50,7 +50,7 @@ namespace SpaceInvaders
                 Vector2 direction = (Target.RBPosition - RBPosition).normalized;
                 float angle = Vector2.SignedAngle(forward, direction);
 
-                rb2D.velocity = rb2D.velocity.magnitude * forward;
+                rb2D.linearVelocity = rb2D.linearVelocity.magnitude * forward;
                 rb2D.AddForce(direction * Mathf.Max(1f, guidanceStrength * 0.5f));
                 rb2D.AddTorque(angle * guidanceStrength);
             }
