@@ -2,7 +2,7 @@
 
 A Unity and C# gameplay programming study recreating the 1978 Space Invaders arcade presentation alongside three original player abilities.
 
-> **Project status:** Built in 2021 as a non-commercial gameplay and architecture study, updated to Unity `2022.3.2f1` LTS. Kept online as a compact gameplay code sample; no active feature development is planned.
+> **Project status:** Built in 2021 as a non-commercial gameplay and architecture study, updated to Unity 6.3 (`6000.3.23f1`, Built-in Render Pipeline) for preservation. Kept online as a compact gameplay code sample; no active feature development is planned.
 
 The display emulates the original `224x256` arcade resolution mapped onto a virtual `28x32` grid of `8x8` pixel cells. All gameplay sprites are rendered in white and tinted through a single-pass custom overlay shader (`BlendOp Min`), mirroring the physical colored cellophane strips glued to the original CRT arcade cabinets.
 
@@ -16,18 +16,19 @@ Three abilities expand the classic loop with distinct risk-reward tradeoffs: **G
 - **Pulse Shield:** A stationary energy barrier with a short duration and long cooldown that blocks incoming enemy fire and destroys nearby invaders.
 - **Omega Ray:** A full-column beam that clears everything in its path, including your own shelter, while locking the player in place during its charge and firing window.
 
-## Engineering Highlights & Code Map
+## Code Map
 
-- [`ColorOverlay.shader`](SpaceInvadersProject/Assets/Shaders/ColorOverlay.shader): Single-pass `BlendOp Min` shader replicating arcade cellophane tinting over white sprites.
-- [`ProjectilePoolManager.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectilePoolManager.cs) & [`ProjectileSpawner.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectileSpawner.cs): Self-expanding stack pools for player and enemy projectiles with active shot limits and event-driven despawn recycling.
-- [`HomingProjectileController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/HomingProjectileController.cs) & [`TargetLock.cs`](SpaceInvadersProject/Assets/Scripts/TargetLock.cs): Clean separation between homing physics/target acquisition and the UI target reticle via `TargetAcquired` / `TargetLost` events.
-- [`OmegaRayController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/OmegaRayController.cs) & [`ScreenDistorter.cs`](SpaceInvadersProject/Assets/Scripts/ScreenDistorter.cs): Coroutine-driven charge/fire lifecycle tied to player lifetime events so mid-charge deaths abort cleanly without leaving chromatic aberration active ([PR #12](https://github.com/brunotnasc/space-invaders/pull/12)).
-- [`CanvasGridCalculator.cs`](SpaceInvadersProject/Assets/Scripts/CanvasGridCalculator.cs) & [`WaveController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/WaveController.cs): `224x256` world/canvas grid conversion and staggered wave marching that accelerates naturally as invaders are eliminated.
+- [`ColorOverlay.shader`](SpaceInvadersProject/Assets/Shaders/ColorOverlay.shader): `BlendOp Min` shader emulating arcade cellophane color strips.
+- [`ProjectilePoolManager.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectilePoolManager.cs) & [`ProjectileSpawner.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectileSpawner.cs): Stack-based projectile pooling and shot limits.
+- [`HomingProjectileController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/HomingProjectileController.cs) & [`TargetLock.cs`](SpaceInvadersProject/Assets/Scripts/TargetLock.cs): Homing target acquisition decoupled from the reticle UI.
+- [`OmegaRayController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/OmegaRayController.cs) & [`ScreenDistorter.cs`](SpaceInvadersProject/Assets/Scripts/ScreenDistorter.cs): Beam charge/fire lifecycle and abort on player death ([PR #12](https://github.com/brunotnasc/space-invaders/pull/12)).
+- [`CanvasGridCalculator.cs`](SpaceInvadersProject/Assets/Scripts/CanvasGridCalculator.cs) & [`WaveController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/WaveController.cs): `224x256` grid mapping and staggered wave marching.
+- [`Assets/Tests/EditMode/`](SpaceInvadersProject/Assets/Tests/EditMode/): NUnit EditMode tests for resource management, grid math, and lead-invader checks.
 
 ## Play & Run
 
 - **Playable build (Windows):** Download [`v0.2-alpha`](https://github.com/brunotnasc/space-invaders/releases/tag/v0.2-alpha) from GitHub Releases.
-- **Unity Editor:** Open `SpaceInvadersProject/` in **Unity `2022.3.2f1`** (Built-in Render Pipeline), load `Assets/Scenes/GameScene.unity`, and enter Play Mode.
+- **Unity Editor:** Open `SpaceInvadersProject/` in **Unity 6.3 (`6000.3.23f1`)**, load `Assets/Scenes/GameScene.unity`, and enter Play Mode. Run unit tests via **Window > General > Test Runner > EditMode**.
 
 | Action              | Key         |
 |---------------------|-------------|
