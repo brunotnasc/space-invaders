@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace SpaceInvaders
@@ -71,13 +69,26 @@ namespace SpaceInvaders
 
         private void UpdateWave()
         {
-            if (!isRunning || !isPlaying)
+            if (!isRunning || !isPlaying || invaders.Count == 0)
             {
                 return;
             }
 
-            int removed = invaders.Sum(i => i.isActiveAndEnabled ? 0 : 1);
-            float timePerElement = 1f / (invaders.Count - removed);
+            int activeCount = 0;
+            for (int i = 0; i < invaders.Count; i++)
+            {
+                if (invaders[i].isActiveAndEnabled)
+                {
+                    activeCount++;
+                }
+            }
+
+            if (activeCount <= 0)
+            {
+                return;
+            }
+
+            float timePerElement = 1f / activeCount;
             int invadersToUpdate = Mathf.Max(1, Mathf.RoundToInt(timePerElement / Time.fixedDeltaTime));
 
             // Wave loop
