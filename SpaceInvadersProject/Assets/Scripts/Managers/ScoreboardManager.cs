@@ -7,7 +7,10 @@ namespace SpaceInvaders
     public class ScoreboardManager : MonoBehaviour
     {
         private const int CounterMaxScore = 9999;
-        private readonly string HighScorePath = $"{Application.streamingAssetsPath}{Path.DirectorySeparatorChar}HighestScore.txt";
+        private const string HighScoreFileName = "HighestScore.txt";
+
+        private string HighScorePath => Path.Combine(Application.persistentDataPath, HighScoreFileName);
+        private string DefaultHighScorePath => Path.Combine(Application.streamingAssetsPath, HighScoreFileName);
 
         [SerializeField]
         private TMPro.TMP_Text p1ScoreCounter;
@@ -37,9 +40,10 @@ namespace SpaceInvaders
 
         private void LoadHighScore()
         {
-            if (File.Exists(HighScorePath))
+            string sourcePath = File.Exists(HighScorePath) ? HighScorePath : DefaultHighScorePath;
+            if (File.Exists(sourcePath))
             {
-                string text = File.ReadAllText(HighScorePath);
+                string text = File.ReadAllText(sourcePath);
                 if (int.TryParse(text, out int score))
                 {
                     highScore = score;
@@ -47,12 +51,16 @@ namespace SpaceInvaders
                     return;
                 }
             }
-            Debug.LogWarning($"Could not load highest score from {HighScorePath}.");
+            Debug.LogWarning($"Could not load highest score from {sourcePath}.");
         }
 
         private void SaveHighScore()
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(HighScorePath));
+            string directory = Path.GetDirectoryName(HighScorePath);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
             File.WriteAllText(HighScorePath, highScore.ToString());
             Debug.Log($"High score of {highScore} saved to {HighScorePath}.");
         }
