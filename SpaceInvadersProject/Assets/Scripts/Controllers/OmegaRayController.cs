@@ -121,7 +121,7 @@ namespace SpaceInvaders
             ray.SetActive(true);
         }
 
-        private IEnumerator LerpScaleXCoroutine(float from, float to, Transform transform)
+        private IEnumerator LerpScaleXCoroutine(float from, float to, Transform targetTransform)
         {
             float time = 0f;
             while (time < ScaleChangeTime)
@@ -130,11 +130,11 @@ namespace SpaceInvaders
                 time += Time.deltaTime;
 
                 Vector3 scale = new Vector3(Mathf.Lerp(from, to, t), 1f, 1f);
-                transform.localScale = scale;
+                targetTransform.localScale = scale;
 
                 yield return null;
             }
-            ray.transform.localScale = new Vector3(to, 1f, 1f);
+            targetTransform.localScale = new Vector3(to, 1f, 1f);
         }
     }
 }

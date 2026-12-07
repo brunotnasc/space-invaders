@@ -42,8 +42,6 @@ namespace SpaceInvaders
 
         private IEnumerator ScreenDistortionCoroutine(float duration)
         {
-            defaultDistortion = Distortion;
-
             float time = 0f;
             while (time < duration)
             {
