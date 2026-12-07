@@ -1,1 +1,62 @@
+# Unity generated directories
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/[Uu]IElementsSchema/
+**/Assets/AssetStoreTools*
+**/Assets/Plugins/Editor/JetBrains*
+[Ss]erializedBuildInfo/
+UpgradeLog*.htm
+
+# Keep asset .meta files unless their corresponding asset is ignored
+!/SpaceInvadersProject/Assets/**/*.meta
+
+# IDE & build artifacts (JetBrains Rider, Visual Studio, VS Code)
+**/.idea/
+**/.vs/
+**/.vscode/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity crash reports and build outputs
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.blend[0-9]
+
+# OS & local scratch
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 /Misc/
