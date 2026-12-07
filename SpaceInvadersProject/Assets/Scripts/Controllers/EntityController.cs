@@ -71,7 +71,15 @@ namespace SpaceInvaders
             spriteRenderer = GetComponent<SpriteRenderer>();
             initialSprite = spriteRenderer.sprite;
             rb2D = GetComponent<Rigidbody2D>();
-            gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
+
+            if (Application.isPlaying)
+            {
+                GameObject gameManagerObject = GameObject.FindGameObjectWithTag("GameManager");
+                if (gameManagerObject != null)
+                {
+                    gameManager = gameManagerObject.GetComponent<GameManager>();
+                }
+            }
         }
 
         protected virtual void OnTriggerEnter2D(Collider2D collision)

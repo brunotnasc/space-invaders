@@ -11,6 +11,7 @@ namespace SpaceInvaders
         public event EventHandler<GameObject> Collided;
 
         public int Score => score;
+        public bool IsLead => isLead;
 
         [SerializeField]
         protected int score;
@@ -45,8 +46,8 @@ namespace SpaceInvaders
         public override void Spawn(Vector2 position, Vector2 direction)
         {
             base.Spawn(position, direction);
-            StartFiring();
             isLead = false;
+            StartFiring();
         }
 
         public override void Destroy()
@@ -59,11 +60,15 @@ namespace SpaceInvaders
         {
             base.Awake();
             enemyLayerMask = LayerMask.GetMask("Enemy");
-            gameManager.Register(this as InvaderController);
-            gameManager.Register(this as IShooter);
-            gameManager.LevelStarted += OnLevelStartedEventHandler;
-            gameManager.LevelFinished += OnLevelFinishedEventHandler;
-            gameManager.GameOver += OnGameOverEventHandler;
+
+            if (gameManager != null)
+            {
+                gameManager.Register(this as InvaderController);
+                gameManager.Register(this as IShooter);
+                gameManager.LevelStarted += OnLevelStartedEventHandler;
+                gameManager.LevelFinished += OnLevelFinishedEventHandler;
+                gameManager.GameOver += OnGameOverEventHandler;
+            }
         }
 
         protected virtual void OnDestroy()

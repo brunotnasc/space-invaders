@@ -23,6 +23,7 @@ namespace SpaceInvaders
         private Vector2 ScreenSize => new Vector2(Screen.width, Screen.height);
         private Vector2 ScreenScale => ScreenSize / canvasResolution;
 
+        [SerializeField]
         private Camera mainCamera;
         private CanvasScaler canvasScaler;
         private Vector2 canvasResolution;
@@ -56,7 +57,10 @@ namespace SpaceInvaders
 
         private void Awake()
         {
-            mainCamera = Camera.main;
+            if (mainCamera == null)
+            {
+                mainCamera = Camera.main;
+            }
             canvasScaler = GetComponent<CanvasScaler>();
             canvasResolution = canvasScaler.referenceResolution;
         }
