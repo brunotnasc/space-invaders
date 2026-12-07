@@ -7,7 +7,7 @@ namespace SpaceInvaders
         protected override void Awake()
         {
             base.Awake();
-            Debug.Assert(spawnPoints.Length == 1, $"{nameof(UfoSpawner)} should have 1 spawn point.");
+            Debug.Assert(spawnPoints.Length == 1, $"{nameof(PlayerSpawner)} should have 1 spawn point.");
         }
 
         protected override Vector2 GetSpawnPosition()

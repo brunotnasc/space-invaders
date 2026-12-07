@@ -117,6 +117,11 @@ namespace SpaceInvaders
 
         private void OnGameOver()
         {
+            if (IsGameOver)
+            {
+                return;
+            }
+
             gameOverText.SetActive(true);
             waveController.Stop();
             IsGameOver = true;
@@ -171,7 +176,7 @@ namespace SpaceInvaders
             {
                 if (other.CompareTag("PlayerBase"))
                 {
-                    while (livesManager.GetExtraLife()) ;
+                    livesManager.SetResourceCount(0);
                     Player.Destroy();
                     OnGameOver();
                 }

@@ -17,8 +17,11 @@ namespace SpaceInvaders
             }
 #endif
 
+            if (spawnCoroutine == null)
+            {
+                useAlternativeSpawnPoint = Random.Range(0, 2) > 0;
+            }
             base.Spawn(delay);
-            useAlternativeSpawnPoint = Random.Range(0, 2) > 0;
         }
 
         protected override void Awake()
