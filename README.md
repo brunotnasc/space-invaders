@@ -1,51 +1,44 @@
 # Space Invaders
 
-I've tried to emulate the original style of the arcade game. The screen represents the resolution (224×256) and proportions of the original arcade machine. The way the enemies move and the positioning of every element on the screen uses a regular grid — as in the original game — and trying to achieve a “pixel-perfect” appearance. Also, all the elements are rendered white. The coloring (red or green) is applied using an overlay that colors everything below it, similar to the original arcade machines, which had a colored layer glued over portions of the screen. All is done just for educational purposes.
+A Unity and C# gameplay programming study recreating the 1978 Space Invaders arcade presentation alongside three original player abilities.
 
-## New mechanics
+> **Project status:** Built in 2021 as a non-commercial gameplay and architecture study, updated to Unity `2022.3.2f1` LTS. Kept online as a compact gameplay code sample; no active feature development is planned.
 
-Here's where we try to make it even more fun. I've created three additional mechanics: the *Guided Missile* (L), the *Pulse Shield* (C), and the *Omega Ray* (R).
+The display emulates the original `224x256` arcade resolution mapped onto a virtual `28x32` grid of `8x8` pixel cells. All gameplay sprites are rendered in white and tinted through a single-pass custom overlay shader (`BlendOp Min`), mirroring the physical colored cellophane strips glued to the original CRT arcade cabinets.
 
-<img alt="GuidedMissile" src="https://user-images.githubusercontent.com/40273816/125726689-2ef67782-4717-4ab3-9ba8-306da127b206.gif" width=32%> <img alt="PulseShield" src="https://user-images.githubusercontent.com/40273816/125150610-764a2480-e117-11eb-8720-c55718e9b7c8.gif" width=32%> <img alt="OmegaRay" src="https://user-images.githubusercontent.com/40273816/125150585-3f740e80-e117-11eb-81a4-fb01d7600001.gif" width=32%>
+## New Mechanics
 
-### Guided Missile
+Three abilities expand the classic loop with distinct risk-reward tradeoffs: **Guided Missile** (left), **Pulse Shield** (center), and **Omega Ray** (right).
 
-A secondary — more fun — weapon. A fire-and-forget missile that allows the player to hunt down enemies while safe under a shelter. The missiles are slower than the regular player's laser cannon, but can take down enemies anywhere on the screen. 
+<img alt="Guided Missile" src="https://user-images.githubusercontent.com/40273816/125726689-2ef67782-4717-4ab3-9ba8-306da127b206.gif" width="32%"> <img alt="Pulse Shield" src="https://user-images.githubusercontent.com/40273816/125150610-764a2480-e117-11eb-8720-c55718e9b7c8.gif" width="32%"> <img alt="Omega Ray" src="https://user-images.githubusercontent.com/40273816/125150585-3f740e80-e117-11eb-81a4-fb01d7600001.gif" width="32%">
 
-The player has a limited supply of missiles. Firing a certain number of regular shots replenishes the missiles. Just be careful not to fire too many missiles at once. They can collide and destroy each other.
+- **Guided Missile:** A fire-and-forget homing missile that acquires invaders or the UFO even from behind a shelter. Missiles are replenished every 10 regular shots, travel slower than the laser cannon, and can collide with each other if spammed.
+- **Pulse Shield:** A stationary energy barrier with a short duration and long cooldown that blocks incoming enemy fire and destroys nearby invaders.
+- **Omega Ray:** A full-column beam that clears everything in its path, including your own shelter, while locking the player in place during its charge and firing window.
 
-### Pulse Shield
+## Engineering Highlights & Code Map
 
-This is a defensive mechanic. The player can deploy an energy shield in front of him to block enemy fire and even destroy enemies that are very close.  
+- [`ColorOverlay.shader`](SpaceInvadersProject/Assets/Shaders/ColorOverlay.shader): Single-pass `BlendOp Min` shader replicating arcade cellophane tinting over white sprites.
+- [`ProjectilePoolManager.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectilePoolManager.cs) & [`ProjectileSpawner.cs`](SpaceInvadersProject/Assets/Scripts/Managers/ProjectileSpawner.cs): Self-expanding stack pools for player and enemy projectiles with active shot limits and event-driven despawn recycling.
+- [`HomingProjectileController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/HomingProjectileController.cs) & [`TargetLock.cs`](SpaceInvadersProject/Assets/Scripts/TargetLock.cs): Clean separation between homing physics/target acquisition and the UI target reticle via `TargetAcquired` / `TargetLost` events.
+- [`OmegaRayController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/OmegaRayController.cs) & [`ScreenDistorter.cs`](SpaceInvadersProject/Assets/Scripts/ScreenDistorter.cs): Coroutine-driven charge/fire lifecycle tied to player lifetime events so mid-charge deaths abort cleanly without leaving chromatic aberration active ([PR #12](https://github.com/brunotnasc/space-invaders/pull/12)).
+- [`CanvasGridCalculator.cs`](SpaceInvadersProject/Assets/Scripts/CanvasGridCalculator.cs) & [`WaveController.cs`](SpaceInvadersProject/Assets/Scripts/Controllers/WaveController.cs): `224x256` world/canvas grid conversion and staggered wave marching that accelerates naturally as invaders are eliminated.
 
-The Pulse Shield has a short duration and a long recharge time. Also, the shield stays in the position where it was deployed and doesn't follow the player.
+## Play & Run
 
-### Omega Ray
-
-The definitive alien killer weapon. This ray destroys everything on its path. However, once activated, the player is immobilized until the ray's long charging and firing action completes.
-
-The Omega Ray is powerful, but forces the player to be vulnerable to incoming enemy fire and should be correctly timed. You can fire it from behind a shelter, but then you won't have that shelter anymore.
-
-## Key bindings
+- **Playable build (Windows):** Download [`v0.2-alpha`](https://github.com/brunotnasc/space-invaders/releases/tag/v0.2-alpha) from GitHub Releases.
+- **Unity Editor:** Open `SpaceInvadersProject/` in **Unity `2022.3.2f1`** (Built-in Render Pipeline), load `Assets/Scenes/GameScene.unity`, and enter Play Mode.
 
 | Action              | Key         |
 |---------------------|-------------|
-| Move right          | Right arrow |
-| Move left           | Left arrow  |
+| Move left / right   | Left / Right arrow |
 | Fire Laser Cannon   | Space bar   |
 | Fire Guided Missile | Left Ctrl   |
 | Fire Omega Ray      | Right Ctrl  |
 | Deploy Pulse Shield | Up arrow    |
 
-## Assets
+## Credits & References
 
-I've found a few assets throughout the internet. Most of the sprites of the invaders I managed to get [from a sprite sheet](https://www.deviantart.com/gooperblooper22/art/Space-Invaders-Sprite-Sheet-135338373). The sprites of the new mechanics and the rest of the explosions I've made myself. I was also able to find [audio assets](https://www.classicgaming.cc/classics/space-invaders/sounds), but they're not implemented in the game yet.
-
-## References
-
-So far, most of the information I've got about the original game mechanics and quirks comes from the following sources:
-- [Player guide for Space Invaders](https://www.classicgaming.cc/classics/space-invaders/play-guide)
-- [Emulating the Space Invaders look and feel](https://tobiasvl.github.io/blog/space-invaders/)
-- [Wikipedia entry](https://en.wikipedia.org/wiki/Space_Invaders)
-
-The References folder contains mostly screenshots from YouTube videos.
+- **Sprites & Audio:** Classic invader sprites adapted from [this sprite sheet](https://www.deviantart.com/gooperblooper22/art/Space-Invaders-Sprite-Sheet-135338373); new mechanics and explosion sprites are original; reference audio files from [ClassicGaming.cc](https://www.classicgaming.cc/classics/space-invaders/sounds) (audio playback not wired in gameplay).
+- **Arcade References:** [ClassicGaming Player Guide](https://www.classicgaming.cc/classics/space-invaders/play-guide), [Emulating the Space Invaders Look and Feel](https://tobiasvl.github.io/blog/space-invaders/), and [Wikipedia](https://en.wikipedia.org/wiki/Space_Invaders).
+- **License:** Original source code is licensed under [MIT](LICENSE).
