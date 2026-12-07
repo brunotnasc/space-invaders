@@ -4,14 +4,11 @@ using UnityEngine.UI;
 namespace SpaceInvaders
 {
     /// <summary>
-    /// Esta classe é responsável por fazer conversões entre coordendas de mundo e de canvas,
-    /// e calcular a posição de células no grid.
+    /// Converts between world and canvas coordinates and calculates virtual grid cell positions.
     /// </summary>
     /// <remarks>
-    /// As Canvas e CanvasScalers estão configurados para emular a resolução original do arcade
-    /// do Space Invaders. Por isso, a resolução das Canvas é 224x256 e imagina-se um grid virtual
-    /// de 28x32 células, cada célula com 8x8 pixels. Esse grid é usado como referência para 
-    /// posicionar os elementos na tela.
+    /// The canvases and CanvasScalers emulate the original Space Invaders arcade resolution (224x256),
+    /// divided into a virtual 28x32 grid of 8x8 pixel cells used as the reference layout.
     /// </remarks>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasScaler))]

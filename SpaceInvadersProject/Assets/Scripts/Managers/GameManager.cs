@@ -8,7 +8,7 @@ namespace SpaceInvaders
     public class GameManager : MonoBehaviour
     {
         private const int MonospaceSize = 8;
-        public static string TMPMonospaceTags = $"<mspace=mspace={MonospaceSize}>*</mspace>";
+        public static string TMPMonospaceTags = $"<mspace={MonospaceSize}>*</mspace>";
 
         public event EventHandler<int> LevelStarted;
         public event EventHandler LevelFinished;

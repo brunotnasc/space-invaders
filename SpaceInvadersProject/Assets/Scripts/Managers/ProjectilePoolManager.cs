@@ -8,7 +8,7 @@ namespace SpaceInvaders
     public class ProjectilePoolManager : MonoBehaviour
     {
         /// <summary>
-        /// Pool auto-expansível responsável por instanciar e armazenar projéteis.
+        /// Self-expanding stack pool that instantiates and recycles projectiles.
         /// </summary>
         private class ProjectilePool : Stack<ProjectileController>
         {

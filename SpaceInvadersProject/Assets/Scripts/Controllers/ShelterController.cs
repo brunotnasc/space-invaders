@@ -67,6 +67,14 @@ namespace SpaceInvaders
             gameManager.LevelStarted += OnLevelStartedEventHandler;
         }
 
+        protected virtual void OnDestroy()
+        {
+            if (gameManager != null)
+            {
+                gameManager.LevelStarted -= OnLevelStartedEventHandler;
+            }
+        }
+
         protected virtual void OnTriggerEnter2D(Collider2D collision)
         {
             OnCollision(collision.gameObject);

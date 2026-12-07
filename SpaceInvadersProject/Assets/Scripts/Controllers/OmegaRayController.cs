@@ -64,9 +64,23 @@ namespace SpaceInvaders
         {
             gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
             screenDistorter = GetComponent<ScreenDistorter>();
-            gameManager.Player.Exploding += (s, e) => Despawn();
-            gameManager.Player.Despawned += (s, e) => Despawn();
+            gameManager.Player.Exploding += OnPlayerEndedEventHandler;
+            gameManager.Player.Despawned += OnPlayerEndedEventHandler;
             gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (gameManager != null && gameManager.Player != null)
+            {
+                gameManager.Player.Exploding -= OnPlayerEndedEventHandler;
+                gameManager.Player.Despawned -= OnPlayerEndedEventHandler;
+            }
+        }
+
+        private void OnPlayerEndedEventHandler(object sender, EventArgs e)
+        {
+            Despawn();
         }
 
         private void OnTriggerEnter2D(Collider2D collision)

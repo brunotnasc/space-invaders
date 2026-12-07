@@ -66,6 +66,16 @@ namespace SpaceInvaders
             gameManager.GameOver += OnGameOverEventHandler;
         }
 
+        protected virtual void OnDestroy()
+        {
+            if (gameManager != null)
+            {
+                gameManager.LevelStarted -= OnLevelStartedEventHandler;
+                gameManager.LevelFinished -= OnLevelFinishedEventHandler;
+                gameManager.GameOver -= OnGameOverEventHandler;
+            }
+        }
+
         protected override void OnCollision(GameObject other)
         {
             base.OnCollision(other);

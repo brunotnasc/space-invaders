@@ -67,7 +67,7 @@ namespace SpaceInvaders
         private void Update()
         {
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
-            // Sepukku
+            // Destroy player (debug)
             if (Input.GetKeyDown(KeyCode.D))
             {
                 Destroy();

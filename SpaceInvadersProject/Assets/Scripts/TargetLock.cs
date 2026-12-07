@@ -20,6 +20,16 @@ namespace SpaceInvaders
             targetMarker.SetActive(false);
         }
 
+        private void OnDestroy()
+        {
+            if (projectile != null)
+            {
+                projectile.TargetAcquired -= OnTargetAcquiredEventHandler;
+                projectile.TargetLost -= OnTargetLostEventHandler;
+                projectile.Despawned -= OnProjectileDespawnedEventHandler;
+            }
+        }
+
         private void OnTargetAcquiredEventHandler(object sender, EntityController target)
         {
             targetMarker.transform.SetParent(target.transform, false);

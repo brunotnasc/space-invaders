@@ -57,6 +57,19 @@ namespace SpaceInvaders
             spawnableElement.Despawned += OnElementDespawnedEventHandler;
         }
 
+        protected virtual void OnDestroy()
+        {
+            if (gameManager != null)
+            {
+                gameManager.LevelFinished -= OnLevelFinishedEventHandler;
+                gameManager.GameOver -= OnGameOverEventHandler;
+            }
+            if (spawnableElement != null)
+            {
+                spawnableElement.Despawned -= OnElementDespawnedEventHandler;
+            }
+        }
+
         private IEnumerator SpawnCoroutine(ISpawnable spawnable, Vector2 position, Vector2 direction, float delay)
         {
             yield return new WaitForSeconds(delay);
